@@ -1,38 +1,38 @@
-/* CSS O'zgaruvchilari - Light Mode (Standart) */
+/* Pozitiv Ranglar Tizimi */
 :root {
-    --bg-color: #f4f7f6;
+    --bg-color: #fff9f2; /* Iliq sut rang */
     --card-bg: #ffffff;
-    --text-color: #333333;
-    --primary-color: #c5a880;
-    --primary-hover: #a3875f;
-    --shadow: 0 5px 15px rgba(0,0,0,0.08);
-    --border-color: #e0e0e0;
+    --text-color: #2d3436;
+    --primary-color: #ff9f43; /* Quvnoq to'q sariq */
+    --primary-hover: #ee5253; /* Sevgi rangi */
+    --accent-color: #10ac84; /* Tinchlantiruvchi yashil */
+    --shadow: 0 10px 25px rgba(255, 159, 67, 0.15);
+    --border-color: #ffeaa7;
 }
 
-/* Dark Mode o'zgaruvchilari */
 [data-theme="dark"] {
-    --bg-color: #121212;
-    --card-bg: #1e1e1e;
-    --text-color: #e0e0e0;
-    --primary-color: #d4af37;
-    --primary-hover: #f3c623;
-    --shadow: 0 5px 15px rgba(0,0,0,0.5);
-    --border-color: #333333;
+    --bg-color: #1e272e;
+    --card-bg: #2f3640;
+    --text-color: #f5f6fa;
+    --primary-color: #fbc531; /* Oltin sariq */
+    --primary-hover: #e1b12c;
+    --accent-color: #4cd137;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    --border-color: #485460;
 }
 
-/* Umumiy stillar */
+/* Umumiy Sozlamalar */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    transition: background-color 0.3s, color 0.3s, transform 0.3s;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
-    line-height: 1.6;
 }
 
 .container {
@@ -41,14 +41,15 @@ body {
     margin: 0 auto;
 }
 
-/* Navigatsiya */
+/* Navigatsiya paneli */
 header {
     background-color: var(--card-bg);
     box-shadow: var(--shadow);
-    padding: 20px 0;
+    padding: 15px 0;
     position: sticky;
     top: 0;
     z-index: 100;
+    border-bottom: 3px solid var(--primary-color);
 }
 
 .navbar {
@@ -58,123 +59,205 @@ header {
 }
 
 .logo {
-    font-size: 24px;
+    font-size: 26px;
     font-weight: bold;
     text-decoration: none;
     color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.welcome-msg {
+    margin-right: 15px;
+    font-weight: 600;
+    color: var(--accent-color);
 }
 
 .theme-btn {
-    background: none;
+    background: var(--primary-color);
     border: none;
-    font-size: 20px;
-    color: var(--text-color);
+    font-size: 18px;
+    color: white;
     cursor: pointer;
+    padding: 8px 15px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
-/* Hero qismi */
+.theme-btn:hover {
+    transform: rotate(360deg) scale(1.1);
+}
+
+/* Hero Qismi */
 .hero {
     text-align: center;
-    padding: 60px 20px;
+    padding: 50px 20px;
+}
+
+.badge {
+    background-color: var(--border-color);
+    color: #d35400;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 15px;
 }
 
 .hero h1 {
-    font-size: 40px;
-    margin-bottom: 10px;
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: var(--text-color);
 }
 
-/* Filtrlar */
+/* Quvnoq Filtr Tugmalari */
 .filters {
     display: flex;
     justify-content: center;
     gap: 15px;
     margin-bottom: 40px;
+    flex-wrap: wrap;
 }
 
 .filter-btn {
-    padding: 10px 25px;
-    border: 1px solid var(--primary-color);
-    background: transparent;
+    padding: 12px 25px;
+    border: 2px solid var(--primary-color);
+    background: var(--card-bg);
     color: var(--text-color);
-    border-radius: 25px;
+    border-radius: 30px;
     cursor: pointer;
-    font-weight: 600;
+    font-weight: bold;
+    box-shadow: var(--shadow);
 }
 
 .filter-btn.active, .filter-btn:hover {
-    background-color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
     color: #fff;
+    transform: translateY(-3px) scale(1.05);
+    border-color: transparent;
 }
 
-/* Xonalar Grid tizimi */
+/* Xonalar Kartochkalari */
 .rooms-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 30px;
-    padding-bottom: 60px;
+    padding-bottom: 50px;
 }
 
 .room-card {
     background-color: var(--card-bg);
-    border-radius: 12px;
+    border-radius: 20px;
     overflow: hidden;
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
+    position: relative;
 }
 
 .room-card:hover {
-    transform: translateY(-8px);
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
 }
 
 .room-img {
     width: 100%;
-    height: 200px;
+    height: 220px;
     object-fit: cover;
 }
 
+.room-badge {
+    position: absolute;
+    top: 15px; right: 15px;
+    background: var(--accent-color);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
 .room-info {
-    padding: 20px;
+    padding: 25px;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
 }
 
 .room-title {
-    font-size: 20px;
+    font-size: 22px;
     margin-bottom: 10px;
 }
 
 .room-price {
-    color: var(--primary-color);
-    font-weight: bold;
-    font-size: 18px;
-    margin-bottom: 15px;
+    color: var(--accent-color);
+    font-weight: 800;
+    font-size: 20px;
+    margin-bottom: 20px;
 }
 
 .book-btn {
     margin-top: auto;
-    background-color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
     color: white;
     border: none;
-    padding: 12px;
-    border-radius: 8px;
+    padding: 14px;
+    border-radius: 12px;
     cursor: pointer;
     font-weight: bold;
-    width: 100%;
+    font-size: 16px;
 }
 
 .book-btn:hover {
-    background-color: var(--primary-hover);
+    box-shadow: 0 5px 15px rgba(238, 82, 83, 0.4);
+    letter-spacing: 0.5px;
 }
 
-/* Modal oynasi (Bron qilish uchun) */
+/* Sharhlar Bloki */
+.testimonials {
+    text-align: center;
+    padding: 50px 0;
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    margin-bottom: 50px;
+    box-shadow: var(--shadow);
+}
+
+.testimonials h2 { margin-bottom: 30px; }
+
+.testimonial-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.testi-card {
+    background-color: var(--bg-color);
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 450px;
+    font-style: italic;
+    border-left: 5px solid var(--primary-color);
+}
+
+.testi-card h4 {
+    margin-top: 15px;
+    color: var(--primary-color);
+    font-style: normal;
+}
+
+/* Modal oynalar */
 .modal {
     display: none;
     position: fixed;
     top: 0; left: 0;
     width: 100%; height: 100%;
-    background-color: rgba(0,0,0,0.6);
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
     z-index: 1000;
     justify-content: center;
     align-items: center;
@@ -182,83 +265,89 @@ header {
 
 .modal-content {
     background-color: var(--card-bg);
-    padding: 30px;
-    border-radius: 15px;
+    padding: 35px;
+    border-radius: 25px;
     width: 90%;
     max-width: 450px;
     position: relative;
     box-shadow: var(--shadow);
 }
 
+.text-center { text-align: center; }
+.success-icon { font-size: 60px; margin-bottom: 15px; }
+
+.modal-room-title {
+    font-size: 18px;
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
 .close-btn {
     position: absolute;
-    top: 15px; right: 20px;
-    font-size: 28px;
+    top: 15px; right: 25px;
+    font-size: 32px;
     cursor: pointer;
-    color: var(--text-color);
 }
 
 .form-group {
-    margin-bottom: 15px;
+    margin-bottom: 20px;
+    text-align: left;
 }
 
 .form-group label {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
+    font-weight: 600;
 }
 
 .form-group input {
     width: 100%;
-    padding: 10px;
-    border: 1px solid var(--border-color);
+    padding: 12px;
+    border: 2px solid var(--border-color);
     background-color: var(--bg-color);
     color: var(--text-color);
-    border-radius: 6px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-color);
+    outline: none;
 }
 
 .submit-btn {
     width: 100%;
-    padding: 12px;
-    background-color: var(--primary-color);
+    padding: 14px;
+    background: linear-gradient(135deg, var(--accent-color), #01a3a4);
     color: white;
     border: none;
-    border-radius: 6px;
+    border-radius: 12px;
     cursor: pointer;
     font-size: 16px;
     font-weight: bold;
 }
 
 /* Animatsiyalar */
-.animate-fade {
-    animation: fadeIn 1s ease-in-out;
-}
+.animate-fade { animation: fadeIn 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.animate-zoom { animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
 
-.animate-zoom {
-    animation: zoomIn 0.3s ease-in-out;
-}
-
-.room-card.hide {
-    display: none;
-}
-
-.room-card.show {
-    animation: fadeIn 0.5s ease-in-out;
-}
+.show { animation: fadeIn 0.4s ease-in-out; }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
+    from { opacity: 0; transform: translateY(30px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes zoomIn {
-    from { transform: scale(0.8); opacity: 0; }
+    from { transform: scale(0.7); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
 }
 
-/* Footer */
 footer {
     text-align: center;
-    padding: 20px;
+    padding: 25px;
     background-color: var(--card-bg);
-    border-top: 1px solid var(--border-color);
+    border-top: 2px solid var(--border-color);
+    font-weight: 500;
 }
