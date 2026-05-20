@@ -3,74 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grand Hotel | Bron Qilish</title>
+    <title>Sunshine Resort & Hotel</title>
     <link rel="stylesheet" href="style.css">
-    <!-- FontAwesome ikonkalari uchun -->
+    <!-- Ikonkalar uchun FontAwesome va Konfetti effekti uchun skript -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 <body>
 
-    <!-- Navigatsiya paneli -->
+    <!-- Yorqin Navigatsiya -->
     <header>
         <div class="navbar container">
-            <a href="#" class="logo"><i class="fa-solid fa-hotel"></i> Grand Hotel</a>
-            <nav>
-                <button id="theme-toggle" class="theme-btn">
-                    <i class="fa-solid fa-moon"></i>
+            <a href="#" class="logo"><i class="fa-solid fa-umbrella-beach"></i> Sunshine Resort</a>
+            <nav class="nav-links">
+                <span class="welcome-msg">Xush kelibsiz! 😊</span>
+                <button id="theme-toggle" class="theme-btn" title=" rejimni o'zgartirish">
+                    <i class="fa-solid fa-sun"></i>
                 </button>
             </nav>
         </div>
     </header>
 
-    <!-- Asosiy qism -->
+    <!-- Pozitiv Hero Qism -->
     <main class="container">
         <section class="hero animate-fade">
-            <h1>Mukammal Ta'tilingizni Bron Qiling</h1>
-            <p>O'zingizga mos xonani tanlang va qulaylikdan bahramand bo'ling</p>
+            <span class="badge">✨ Orzuingizdagi Ta'til Shu Yerdan Boshlanadi</span>
+            <h1>Baxtli Lahzalar Va Shinamlik Makoni</h1>
+            <p>Eshiklarimiz siz uchun hamisha ochiq. O'zingizga mos mukammal xonani tanlang va unutilmas xotiralarga ega bo'ling! ✨</p>
         </section>
 
-        <!-- Filtrlar paneli -->
+        <!-- Jonli Filtrlar Paneli -->
         <section class="filters animate-fade">
-            <button class="filter-btn active" data-filter="all">Barchasi</button>
-            <button class="filter-btn" data-filter="standard">Standard</button>
-            <button class="filter-btn" data-filter="lux">Lux</button>
-            <button class="filter-btn" data-filter="family">Oilaviy</button>
+            <button class="filter-btn active" data-filter="all">🌟 Barcha Xonalar</button>
+            <button class="filter-btn" data-filter="standard">☕ Standard</button>
+            <button class="filter-btn" data-filter="lux">💎 Premium Lux</button>
+            <button class="filter-btn" data-filter="family">👨‍👩‍👧‍👦 Oilaviy Shodlik</button>
         </section>
 
-        <!-- Xonalar ro'yxati (Kamida 10 ta) -->
+        <!-- Xonalar Grid (10 ta pozitiv xona) -->
         <section class="rooms-grid" id="rooms-container">
-            <!-- Xonalar JS orqali dinamik yuklanadi -->
+            <!-- JS orqali baxtli xonalar yuklanadi -->
+        </section>
+
+        <!-- Baxtli Mijozlarimiz Fikri -->
+        <section class="testimonials animate-fade">
+            <h2>💝 Mehmonlarimiz Biz Haqimizda</h2>
+            <div class="testimonial-grid">
+                <div class="testi-card">
+                    <p>"Bu yer shunchaki ajoyib! Xizmat ko'rsatish yuqori darajada, xonalar juda yorug' va shinam. Tavsiya qilaman! 😍"</p>
+                    <h4>- Madina Axmedova</h4>
+                </div>
+                <div class="testi-card">
+                    <p>"Oilamiz bilan dam oldik. Bolalar uchun hovuz va sharoitlar juda yoqdi. Yana albatta kelamiz! ✨"</p>
+                    <h4>- Sardor Rahimov</h4>
+                </div>
+            </div>
         </section>
     </main>
 
-    <!-- Bron qilish Modal oynasi -->
+    <!-- Baxtli Bron qilish Modali -->
     <div id="booking-modal" class="modal">
         <div class="modal-content animate-zoom">
             <span class="close-btn">&times;</span>
-            <h2>Xonani Bron Qilish</h2>
-            <p id="modal-room-name" style="font-weight: bold; margin-bottom: 15px;"></p>
+            <h2><i class="fa-solid fa-heart" style="color: #ff4757;"></i> Joyingizni Band Qiling</h2>
+            <p id="modal-room-name" class="modal-room-title"></p>
             <form id="booking-form">
                 <div class="form-group">
-                    <label for="name">Ism-sharifingiz:</label>
-                    <input type="text" id="name" required placeholder="Ali Valiyev">
+                    <label for="name">Sizning go'zal ismingiz: 😊</label>
+                    <input type="text" id="name" required placeholder="Masalan: Dilnoza">
                 </div>
                 <div class="form-group">
-                    <label for="checkin">Kelish sanasi:</label>
+                    <label for="checkin">Kelish sanangiz (Sizni kutamiz):</label>
                     <input type="date" id="checkin" required>
                 </div>
                 <div class="form-group">
-                    <label for="checkout">Ketish sanasi:</label>
+                    <label for="checkout">Ketish sanangiz:</label>
                     <input type="date" id="checkout" required>
                 </div>
-                <button type="submit" class="submit-btn">Tasdiqlash</button>
+                <button type="submit" class="submit-btn">Muvaffaqiyatli Bron Qilish 🎉</button>
             </form>
         </div>
     </div>
 
+    <!-- Muvaffaqiyat Modali (Tabriklash uchun) -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content animate-zoom text-center">
+            <div class="success-icon">🎉</div>
+            <h2>Uraaa! Hammasi Tayyor!</h2>
+            <p id="success-message"></p>
+            <button class="submit-btn" id="success-close-btn" style="margin-top: 20px;">Ajoyib!</button>
+        </div>
+    </div>
+
     <footer>
-        <p>&copy; 2026 Grand Hotel. Barcha huquqlar himoyalangan.</p>
+        <p>Sizga cheksiz tabassum va yaxshi kayfiyat tilaymiz! 😊 | &copy; 2026 Sunshine Resort</p>
     </footer>
 
     <script src="script.js"></script>
+</body>
+</html>
 </body>
 </html>
